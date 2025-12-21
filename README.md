@@ -16,4 +16,4 @@
 - **Deployment:** [Vercel](https://vercel.com/)
 
 ## دموی آنلاین پروژه
-- https://fal-hafez-app.vercel.app/fal
+- https://fal-hafez-app.vercel.app
