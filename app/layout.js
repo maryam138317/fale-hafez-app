@@ -1,4 +1,5 @@
 import Header from "@/components/header";
+import { vazirmatn, dirooz, diroozFd, iranNastaliq } from "../assets/fonts";
 import "./globals.css";
 
 export const metadata = {
@@ -7,16 +8,16 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }) {
+  const fontVariables = [
+    vazirmatn.variable,
+    dirooz.variable,
+    diroozFd.variable,
+    iranNastaliq.variable,
+  ].join(" ");
+
   return (
-    <html lang="fa" dir="rtl">
-      <head>
-        {/* Importing Vazirmatn from Google Fonts */}
-        <link 
-          href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100..900&display=swap" 
-          rel="stylesheet" 
-        />
-      </head>
-      <body className="antialiased">
+    <html lang="fa" dir="rtl" className={fontVariables}>
+      <body className={`${vazirmatn.className} antialiased`}>
         <Header />
         {children}
       </body>
