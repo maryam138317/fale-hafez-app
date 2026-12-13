@@ -1,3 +1,4 @@
+import Header from "@/components/header";
 import "./globals.css";
 
 export const metadata = {
@@ -16,6 +17,7 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body className="antialiased">
+        <Header />
         {children}
       </body>
     </html>
