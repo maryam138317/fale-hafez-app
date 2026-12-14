@@ -1,7 +1,7 @@
 'use client';
-import { RandomIndex } from "@/services/fal";
+import { getRandomSlug } from "@/services/fal";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { FaArrowRight } from "react-icons/fa6";
 import { IoIosBook } from "react-icons/io";
 
@@ -18,8 +18,8 @@ function LogoMark() {
 export default function Header() {
     const path = usePathname();
     const isHome = path === '/';
-
-    const randomNumber = RandomIndex();
+    const router = useRouter();
+    const buttonClass = "flex items-center gap-2 rounded-full border border-[#B7940A]/60 px-4 py-2 text-sm cursor-pointer transition-colors hover:bg-[#B7940A] hover:text-[#540606] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E9DA9F]";
 
     return (
         <header dir="rtl" className="flex h-18 items-center justify-between gap-4 border-b border-[#B7940A]/30 bg-[#540606] px-4 sm:px-8 text-[#E9DA9F]">
@@ -28,13 +28,17 @@ export default function Header() {
                 <span className="font-nastaliq text-2xl sm:text-3xl leading-loose sm:leading-loose">فال حافظ</span>
             </Link>
 
-            <Link
-                href={isHome ? `/fal/${randomNumber}` : '/'}
-                className="flex items-center gap-2 rounded-full border border-[#B7940A]/60 px-4 py-2 text-sm transition-colors hover:bg-[#B7940A] hover:text-[#540606] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E9DA9F]"
-            >
-                {isHome ? <IoIosBook aria-hidden="true" /> : <FaArrowRight aria-hidden="true" />}
-                <span>{isHome ? 'گرفتن فال' : 'بازگشت به خانه'}</span>
-            </Link>
+            {isHome ? (
+                <button type="button" className={buttonClass} onClick={() => router.push(`/fal/${getRandomSlug()}`)}>
+                    <IoIosBook aria-hidden="true" />
+                    <span>گرفتن فال</span>
+                </button>
+            ) : (
+                <Link href="/" className={buttonClass}>
+                    <FaArrowRight aria-hidden="true" />
+                    <span>بازگشت به خانه</span>
+                </Link>
+            )}
         </header>
     );
 }
