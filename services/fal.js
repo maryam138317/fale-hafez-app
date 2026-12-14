@@ -1,8 +1,12 @@
 import data from '@/assets/index.json';
 
+export function RandomIndex (){
+    return Math.floor(Math.random()* data.length)
+}
+
 export function getRandomFal(){
 
-    const randomNumber = Math.floor(Math.random()* data.length)
+    const randomNumber = RandomIndex();
     return data[randomNumber];
 }
 
