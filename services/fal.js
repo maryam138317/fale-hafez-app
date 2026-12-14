@@ -1,10 +1,11 @@
 import data from '@/assets/index.json';
 
-export function getRandomFal (){
+export function getRandomFal(){
 
-    const dataLength = data.length;
-
-    const randomNumber = Math.floor(Math.random()* dataLength)
-
+    const randomNumber = Math.floor(Math.random()* data.length)
     return data[randomNumber];
+}
+
+export function getFalBySlug({ slug }){
+    return data.find(item => item.slug === slug || getRandomFal())
 }
