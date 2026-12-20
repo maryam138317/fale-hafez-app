@@ -20,7 +20,7 @@ A small Persian web app for taking a **Fal-e Hafez** (bibliomancy with the poems
 
 ## Live Link
 
-
+https://fale-hafez-app.vercel.app
 
 ## Getting started
 
