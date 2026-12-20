@@ -17,7 +17,7 @@ export default function NotFound() {
             خطای ۴۰۴
           </span>
 
-          <h1 className="font-nastaliq text-5xl sm:text-7xl leading-[2] text-[#E9DA9F] drop-shadow">
+          <h1 className="font-nastaliq text-5xl sm:text-7xl leading-loose text-[#E9DA9F] drop-shadow">
             این صفحه پیدا نشد
           </h1>
 
